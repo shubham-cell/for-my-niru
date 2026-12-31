@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
+<title>For my baby, 2027</title>
+<meta name="claude:search" content="A romantic New Year 2027 card for Shubham's baby. Music plays along, Open the sealed envelope, scroll through photos, notes and a short video, and set off fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* one tall phone-width column: seal, photo chapters, film, fireworks */
+:root{--night:#1c0710;--wine:#3a0d20;--gold:#e8c27a;--blush:#f6cfd0;--ivory:#fff4e8;--script:"Great Vibes",cursive;--serif:"Cormorant Garamond",Georgia,serif;color-scheme:dark}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;background:radial-gradient(circle at 50% 0,var(--wine),var(--night) 60%) var(--night);color:var(--ivory);font:20px/1.55 var(--serif);text-align:center;overflow-x:hidden}
+#gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0);background:radial-gradient(circle,var(--wine),var(--night) 75%);transition:opacity .9s,visibility .9s}
+#gate.gone{opacity:0;visibility:hidden}
+#seal{width:136px;height:136px;border-radius:50%;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:8px;background:#8e1b3a;color:var(--ivory);font:64px var(--script);cursor:pointer;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.05)}60%{transform:scale(1)}}
+main{max-width:520px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));position:relative;z-index:1}
+section{padding-block:56px;display:flex;flex-direction:column;align-items:center;gap:18px}
+h1,h2{font-family:var(--script);font-weight:400;color:var(--gold);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(54px,17vw,86px)}h2{font-size:42px}
+p{margin:0;max-width:30ch}
+.sm{color:var(--blush);font-style:italic}
+figure{margin:0;width:100%;border:1px solid var(--gold);border-radius:260px 260px 12px 12px;padding:8px;box-sizing:border-box}
+figure img,figure video{display:block;width:100%;border-radius:252px 252px 6px 6px}
+figure.flat,figure.flat img,figure.flat video{border-radius:12px}
+.btn{font:600 19px var(--serif);color:var(--night);background:var(--gold);border:0;border-radius:99px;padding:12px 28px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+.note{font-style:italic;color:var(--blush)}
+#mute{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;font-size:16px;padding:8px 16px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+@media(prefers-reduced-motion:reduce){#seal{animation:none}html{scroll-behavior:auto}}
+</style>
+<div id="gate">
+  <p class="sm">A new year letter for</p>
+  <h1>My Baby</h1>
+  <button id="seal" aria-label="Open your card">♥</button>
+  <p>Touch my heart to open it. Turn your sound on.</p>
+</div>
+<canvas id="fx"></canvas>
+<button id="mute" class="btn" hidden>Pause music</button>
+<main>
+<section>
+  <p class="sm">31 December 2026 → 2027</p>
+  <h1>Happy New Year, baby</h1>
+  <p>Before the clock turns, I want you to know that the best part of my every year is you.</p>
+  <p id="count" class="note"></p>
+  <p class="sm">Scroll down slowly, each picture has its own tune</p>
+</section>
+<section data-tune="0">
+  <h2>My favourite view</h2>
+  <figure><img src="her.jpg" alt="My baby smiling in a black top at night"></figure>
+  <p>Baby, that little smile. The whole city could be lit up behind you and I would still only see you.</p>
+  <button class="btn" data-n="n1">Open my note</button>
+  <p class="note" id="n1" hidden>If you ever doubt how beautiful you are, borrow my eyes for a minute.</p>
+</section>
+<section data-tune="1">
+  <h2>My hand, always yours</h2>
+  <figure><img src="him.jpg" alt="Shubham smiling and holding his baby's hand"></figure>
+  <p>Wherever 2027 takes us, hold on just like this. I am not letting go.</p>
+  <button class="btn" data-n="n2">Open my note</button>
+  <p class="note" id="n2" hidden>Every road feels like home when your hand is in mine.</p>
+</section>
+<section data-tune="2">
+  <h2>Us, by the light of diyas</h2>
+  <figure class="flat"><img src="us.jpg" alt="The two of us beside a flower rangoli with diyas"></figure>
+  <p>Flowers, little flames and you beside me. This is the life I want, again and again.</p>
+  <button class="btn" data-n="n3">Open my note</button>
+  <p class="note" id="n3" hidden>Girlfriend today. My wife someday. My person always.</p>
+</section>
+<section data-tune="3">
+  <h2>Across the table from forever</h2>
+  <figure class="flat"><img src="dinner.jpg" alt="The two of us at a dinner table at night"></figure>
+  <p>Baby, the food gets finished and the night gets late, and I still don't want to get up. Sitting next to you is my favourite place.</p>
+  <button class="btn" data-n="n4">Open my note</button>
+  <p class="note" id="n4" hidden>I would choose this seat, beside you, for the rest of my life.</p>
+</section>
+<section>
+  <h2>Me? In love with you?</h2>
+  <p>Press play. You already know the answer.</p>
+  <figure class="flat"><video src="ours.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></figure>
+</section>
+<section>
+  <h2>Tere naina, my home</h2>
+  <p>Baby, one look from you and my whole heart goes quiet.</p>
+  <figure class="flat"><video src="diya.mp4" poster="diya.jpg" controls playsinline preload="metadata"></video></figure>
+</section>
+<section>
+  <h2>Why it is you</h2>
+  <p>Your eyes, which say things before you do.</p>
+  <p>Your smile, which fixes my worst day.</p>
+  <p>The way an ordinary evening feels like a festival with you in it.</p>
+  <p>Because with you, baby, I am home.</p>
+</section>
+<section>
+  <h2>My promises for 2027</h2>
+  <p>I will listen, even when we disagree.</p>
+  <p>I will make you laugh on the hard days.</p>
+  <p>I will choose you, every single morning.</p>
+</section>
+<section>
+  <h2>To my future wife</h2>
+  <p>Baby, thank you for being my calm, my joy and my favourite hello. I cannot wait for all the new years we will count down together. If I get this life a hundred times, I will come looking for you in every one.</p>
+  <p class="sm">Forever yours,</p>
+  <h2>Shubham</h2>
+  <button class="btn" id="wish">Make a wish with me</button>
+  <p class="note" id="wished" hidden>Mine is already holding my hand. ♥</p>
+</section>
+</main>
+<script>
+const c=document.getElementById('fx'),x=c.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,sparks=[],petals=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();addEventListener('resize',size);
+if(!calm)for(let i=0;i<22;i++)petals.push({x:Math.random(),y:Math.random(),s:3+Math.random()*4,v:.3+Math.random()*.7,p:Math.random()*6});
+function burst(){const bx=W*(.2+Math.random()*.6),by=H*(.15+Math.random()*.35),col=['#e8c27a','#f6cfd0','#ff6f91','#ffa62b'][Math.random()*4|0];
+for(let i=0;i<70;i++){const a=i/70*6.283,t=a,r=Math.random()*.08+.2;
+sparks.push({x:bx,y:by,vx:16*Math.sin(t)**3*r,vy:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*r,l:90,col})}}
+function show(n){if(calm)return;for(let i=0;i<n;i++)setTimeout(burst,i*420)}
+(function tick(){x.clearRect(0,0,W,H);
+for(const p of petals){p.y+=p.v/H;p.p+=.02;if(p.y>1.05)p.y=-.05;x.globalAlpha=.55;x.fillStyle=p.s>5?'#ffa62b':'#ff6f91';x.beginPath();x.ellipse(p.x*W+Math.sin(p.p)*18,p.y*H,p.s,p.s*.55,p.p,0,7);x.fill()}
+for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vx*=.96;s.vy=s.vy*.96+.02;s.l--;x.globalAlpha=Math.max(s.l/90,0);x.fillStyle=s.col;x.beginPath();x.arc(s.x,s.y,2.4,0,7);x.fill()}
+sparks=sparks.filter(s=>s.l>0);requestAnimationFrame(tick)})();
+
+// original tunes: [seconds per note, chord roots, melody] in semitones from middle C
+const TUNES=[
+[.42,[0,9,5,7],[16,19,24,19,23,19,16,null,21,24,28,24,21,19,17,null]],
+[.36,[5,7,4,9],[21,24,29,28,26,23,19,null,23,19,16,19,24,23,21,null]],
+[.5,[7,2,4,0],[23,26,31,30,26,null,23,21,19,23,28,26,24,null,19,null]],
+[.46,[9,5,0,7],[28,null,24,21,24,null,21,17,19,24,28,31,29,26,23,null]]];
+let ac,bus,timer,cur=-1,on=true,want=0;
+function tone(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(bus);o.start(t);o.stop(t+d)}
+const hz=n=>261.63*2**(n/12);
+function stop(){clearInterval(timer);cur=-1;if(bus){const b=bus;b.gain.setTargetAtTime(0,ac.currentTime,.25);setTimeout(()=>b.disconnect(),1500);bus=null}}
+function play(i){want=i;if(!ac||!on||i===cur)return;stop();cur=i;bus=ac.createGain();bus.connect(ac.destination);
+const [step,roots,mel]=TUNES[i];let k=0,t=ac.currentTime+.1;
+const run=()=>{while(t<ac.currentTime+1.2){const n=mel[k%16],root=roots[(k>>2)%4],minor=[2,4,9].includes(root);
+if(n!==null){tone(hz(n),t,step*3,.11,'sine');tone(hz(n+12),t,step*1.5,.02,'sine')}
+if(k%4===0)[root-12,root+(minor?3:4),root+7].forEach(m=>tone(hz(m),t,step*4.5,.04,'triangle'));
+k++;t+=step}};run();timer=setInterval(run,300)}
+const mute=document.getElementById('mute'),vids=[...document.querySelectorAll('video')];
+mute.onclick=()=>{on=!on;mute.textContent=on?'Pause music':'Play music';if(on){ac.resume();vids.forEach(v=>v.pause());play(want)}else stop()};
+vids.forEach(v=>{v.onplay=()=>{vids.forEach(o=>o!==v&&o.pause());stop()};v.onpause=v.onended=()=>{if(on&&vids.every(o=>o.paused||o.ended))play(want)}});
+addEventListener('scroll',()=>{let best;document.querySelectorAll('[data-tune]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.6)best=+s.dataset.tune});const i=best??0;if(vids.every(v=>v.paused||v.ended))play(i);else want=i},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+const midnight=new Date('2027-01-01T00:00:00+05:30');
+function count(){const s=Math.max(0,Math.floor((midnight-Date.now())/1000));document.getElementById('count').textContent=s?`${Math.floor(s/3600)}h ${Math.floor(s/60)%60}m ${s%60}s until our 2027`:'It is 2027, baby, and I am still yours.'}
+count();setInterval(count,1000);
+document.getElementById('seal').onclick=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume();mute.hidden=false;document.getElementById('gate').classList.add('gone');scrollTo(0,0);play(0);show(5)};
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{document.getElementById(b.dataset.n).hidden=false;b.hidden=true});
+document.getElementById('wish').onclick=()=>{document.getElementById('wished').hidden=false;show(8)};
+</script>
+</body></html>
